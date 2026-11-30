@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiếng Anh đời sống Mỹ</title><style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f6f7;color:#1c2833}
+header{background:#1a4d7a;color:#fff;padding:14px 16px} header a{color:#d6eaf8}
+h1{font-size:1.15rem;margin:4px 0} h2{font-size:1rem;color:#b03a2e;margin:18px 16px 6px}
+.r{background:#fff;margin:6px 12px;padding:10px 12px;border-radius:10px;display:flex;gap:10px;align-items:center}
+.b{flex:none;border:none;border-radius:18px;padding:7px 11px;font-size:14px;color:#fff;background:#1e8449}
+.b.n{background:#1a4d7a} .t{flex:1} .vn{color:#5d6d7e;font-size:.85rem} .en{font-size:1rem}
+.ai{font-weight:600;color:#1a4d7a;font-size:.8rem} .ca{margin:4px 12px} .ca button{width:100%;padding:10px;border:none;
+border-radius:10px;background:#ca6f1e;color:#fff;font-size:.95rem}
+.ds a{display:block;background:#fff;margin:6px 12px;padding:12px;border-radius:10px;color:#1a4d7a;text-decoration:none}
+footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
+</style></head><body><header><h1>Tiếng Anh đời sống Mỹ</h1><div>Audio giọng Mỹ theo bài</div></header><div class="ds">
+<a href="bai-01.html">Bài 1. Chào hỏi và giới thiệu bản thân <small>(A1)</small></a>
+<a href="bai-02.html">Bài 2. Chữ cái, con số, ngày giờ, số điện thoại <small>(A1)</small></a>
+<a href="bai-03.html">Bài 3. Cấp cứu và gọi 911 <small>(A1)</small></a>
+<a href="bai-04.html">Bài 4. Giấy tờ: SSN, bằng lái, thẻ xanh <small>(A2+)</small></a>
+<a href="bai-05.html">Bài 5. Ngân hàng <small>(A2)</small></a>
+<a href="bai-06.html">Bài 6. Thuê nhà <small>(A2+)</small></a>
+<a href="bai-07.html">Bài 7. Điện, nước, internet, điện thoại <small>(A2)</small></a>
+<a href="bai-08.html">Bài 8. Đi siêu thị <small>(A1)</small></a>
+<a href="bai-09.html">Bài 9. Ở nhà hàng <small>(A2)</small></a>
+<a href="bai-10.html">Bài 10. Đi lại và hỏi đường <small>(A1)</small></a>
+<a href="bai-11.html">Bài 11. Lái xe, đổ xăng, bị cảnh sát dừng xe <small>(A2+)</small></a>
+<a href="bai-12.html">Bài 12. Bưu điện và gửi hàng <small>(A2)</small></a>
+<a href="bai-13.html">Bài 13. Khám bệnh và bảo hiểm y tế <small>(A2+)</small></a>
+<a href="bai-14.html">Bài 14. Ở nhà thuốc <small>(A2)</small></a>
+<a href="bai-15.html">Bài 15. Trường học của con <small>(A2+)</small></a>
+<a href="bai-16.html">Bài 16. Tìm việc và phỏng vấn <small>(A2+)</small></a>
+<a href="bai-17.html">Bài 17. Nơi làm việc và phiếu lương <small>(A2+)</small></a>
+<a href="bai-18.html">Bài 18. Gọi tổng đài chăm sóc khách hàng <small>(A2+)</small></a>
+<a href="bai-19.html">Bài 19. Cảnh giác lừa đảo <small>(A2+)</small></a>
+<a href="bai-20.html">Bài 20. Hàng xóm, bạn bè, chuyện phiếm <small>(A2)</small></a>
+<a href="bai-21.html">Bài 21. Ngày lễ và phong tục Mỹ <small>(A2)</small></a>
+</div>
+<script>
+let am=new Audio(),hang=[];
+function phat(f){am.pause();am=new Audio('a/'+f);am.play();return am;}
+function chuoi(ds){hang=ds.slice();(function tiep(){if(!hang.length)return;phat(hang.shift()).onended=tiep;})();}
+document.querySelectorAll('[data-f]').forEach(function(e){e.onclick=function(){hang=[];phat(e.dataset.f);};});
+document.querySelectorAll('[data-ds]').forEach(function(e){e.onclick=function(){chuoi(e.dataset.ds.split(','));};});
+</script></body></html>
