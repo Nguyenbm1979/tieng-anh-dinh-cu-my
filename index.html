@@ -10,6 +10,7 @@ h1{font-size:1.15rem;margin:4px 0} h2{font-size:1rem;color:#b03a2e;margin:18px 1
 border-radius:10px;background:#ca6f1e;color:#fff;font-size:.95rem}
 .ds a{display:block;background:#fff;margin:6px 12px;padding:12px;border-radius:10px;color:#1a4d7a;text-decoration:none}
 footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
+.r.dang{outline:3px solid #ca6f1e;background:#fef5e7}
 </style></head><body><header><h1>Tiếng Anh đời sống Mỹ</h1><div>Audio giọng Mỹ theo bài</div></header><div class="ds">
 <a href="bai-01.html">Bài 1. Bảng chữ cái tiếng Anh <small>(A0)</small></a>
 <a href="bai-02.html">Bài 2. Phát âm 1: nguyên âm dài và ngắn <small>(A1)</small></a>
@@ -44,9 +45,27 @@ footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
 <a href="bai-31.html">Bài 31. Giáo án một tiết Hình học ở Texas <small>(A2+ / B1)</small></a>
 </div>
 <script>
-let am=new Audio(),hang=[];
-function phat(f){am.pause();am=new Audio('a/'+f);am.play();return am;}
-function chuoi(ds){hang=ds.slice();(function tiep(){if(!hang.length)return;phat(hang.shift()).onended=tiep;})();}
-document.querySelectorAll('[data-f]').forEach(function(e){e.onclick=function(){hang=[];phat(e.dataset.f);};});
-document.querySelectorAll('[data-ds]').forEach(function(e){e.onclick=function(){chuoi(e.dataset.ds.split(','));};});
+// Một máy phát duy nhất cho mọi câu: điện thoại chỉ cho phát tiếp khi dùng lại cùng phần tử.
+var am=new Audio(), hang=[];
+function danhDau(f){
+  document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});
+  var n=document.querySelector('.r [data-f="'+f+'"]');
+  if(n){var r=n.closest('.r');r.classList.add('dang');r.scrollIntoView({block:'center',behavior:'smooth'});}
+}
+function phatf(f){
+  am.src='a/'+f; danhDau(f);
+  var p=am.play(); if(p&&p.catch){p.catch(function(){tiep();});}
+}
+function tiep(){
+  if(!hang.length){document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});return;}
+  phatf(hang.shift());
+}
+am.addEventListener('ended',tiep);
+am.addEventListener('error',tiep);
+document.querySelectorAll('[data-f]').forEach(function(e){
+  e.onclick=function(){hang=[];am.pause();phatf(e.dataset.f);};
+});
+document.querySelectorAll('[data-ds]').forEach(function(e){
+  e.onclick=function(){am.pause();hang=e.dataset.ds.split(',');tiep();};
+});
 </script></body></html>

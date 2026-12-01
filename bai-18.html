@@ -10,6 +10,7 @@ h1{font-size:1.15rem;margin:4px 0} h2{font-size:1rem;color:#b03a2e;margin:18px 1
 border-radius:10px;background:#ca6f1e;color:#fff;font-size:.95rem}
 .ds a{display:block;background:#fff;margin:6px 12px;padding:12px;border-radius:10px;color:#1a4d7a;text-decoration:none}
 footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
+.r.dang{outline:3px solid #ca6f1e;background:#fef5e7}
 </style></head><body><header><a href="index.html">&larr; Mục lục</a><h1>Bài 18. Lái xe, đổ xăng, bị cảnh sát dừng xe</h1><div>Driving, Getting Gas and Traffic Stops &middot; A2+</div></header>
 <h2>Từ vựng (đọc chậm)</h2>
 <div class="r"><button class="b " data-f="63cbd8874ded.mp3">▶ Từ</button><div class="t"><div class="en"><b>gas station</b> &ndash; trạm xăng</div><div class="vn">Is there a gas station near here?</div></div><button class="b n" data-f="7c47cf739018.mp3">▶ Câu</button></div>
@@ -58,9 +59,27 @@ footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
 <div class="r"><button class="b " data-f="39031e9c300d.mp3">🐢</button><div class="t"><div class="ai">Cashier</div><div class="en">Sure. Pump six is ready.</div><div class="vn">Được ạ. Cột số 6 đã sẵn sàng.</div></div><button class="b n" data-f="a1b251784739.mp3">▶</button></div>
 <footer>Giọng đọc máy tiếng Anh-Mỹ (Ava (Premium), Alex). 🐢 = chậm, ▶ = tự nhiên.</footer>
 <script>
-let am=new Audio(),hang=[];
-function phat(f){am.pause();am=new Audio('a/'+f);am.play();return am;}
-function chuoi(ds){hang=ds.slice();(function tiep(){if(!hang.length)return;phat(hang.shift()).onended=tiep;})();}
-document.querySelectorAll('[data-f]').forEach(function(e){e.onclick=function(){hang=[];phat(e.dataset.f);};});
-document.querySelectorAll('[data-ds]').forEach(function(e){e.onclick=function(){chuoi(e.dataset.ds.split(','));};});
+// Một máy phát duy nhất cho mọi câu: điện thoại chỉ cho phát tiếp khi dùng lại cùng phần tử.
+var am=new Audio(), hang=[];
+function danhDau(f){
+  document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});
+  var n=document.querySelector('.r [data-f="'+f+'"]');
+  if(n){var r=n.closest('.r');r.classList.add('dang');r.scrollIntoView({block:'center',behavior:'smooth'});}
+}
+function phatf(f){
+  am.src='a/'+f; danhDau(f);
+  var p=am.play(); if(p&&p.catch){p.catch(function(){tiep();});}
+}
+function tiep(){
+  if(!hang.length){document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});return;}
+  phatf(hang.shift());
+}
+am.addEventListener('ended',tiep);
+am.addEventListener('error',tiep);
+document.querySelectorAll('[data-f]').forEach(function(e){
+  e.onclick=function(){hang=[];am.pause();phatf(e.dataset.f);};
+});
+document.querySelectorAll('[data-ds]').forEach(function(e){
+  e.onclick=function(){am.pause();hang=e.dataset.ds.split(',');tiep();};
+});
 </script></body></html>

@@ -10,6 +10,7 @@ h1{font-size:1.15rem;margin:4px 0} h2{font-size:1rem;color:#b03a2e;margin:18px 1
 border-radius:10px;background:#ca6f1e;color:#fff;font-size:.95rem}
 .ds a{display:block;background:#fff;margin:6px 12px;padding:12px;border-radius:10px;color:#1a4d7a;text-decoration:none}
 footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
+.r.dang{outline:3px solid #ca6f1e;background:#fef5e7}
 </style></head><body><header><a href="index.html">&larr; Mục lục</a><h1>Bài 11. Giấy tờ: SSN, bằng lái, thẻ xanh</h1><div>Paperwork: SSN, ID and Green Card &middot; A2+</div></header>
 <h2>Từ vựng (đọc chậm)</h2>
 <div class="r"><button class="b " data-f="620567e6fc9f.mp3">▶ Từ</button><div class="t"><div class="en"><b>Social Security number (SSN)</b> &ndash; số An sinh xã hội</div><div class="vn">Never share your Social Security number with strangers.</div></div><button class="b n" data-f="035e6a57dbd6.mp3">▶ Câu</button></div>
@@ -59,9 +60,27 @@ footer{padding:20px 16px;color:#7f8c8d;font-size:.8rem}
 <div class="r"><button class="b " data-f="aee54c84a2d9.mp3">🐢</button><div class="t"><div class="ai">Clerk</div><div class="en">Great. Please take a number. We&#x27;ll call you soon.</div><div class="vn">Tốt. Chị lấy số thứ tự. Chúng tôi sẽ gọi chị sớm.</div></div><button class="b n" data-f="81b7987341c4.mp3">▶</button></div>
 <footer>Giọng đọc máy tiếng Anh-Mỹ (Ava (Premium), Alex). 🐢 = chậm, ▶ = tự nhiên.</footer>
 <script>
-let am=new Audio(),hang=[];
-function phat(f){am.pause();am=new Audio('a/'+f);am.play();return am;}
-function chuoi(ds){hang=ds.slice();(function tiep(){if(!hang.length)return;phat(hang.shift()).onended=tiep;})();}
-document.querySelectorAll('[data-f]').forEach(function(e){e.onclick=function(){hang=[];phat(e.dataset.f);};});
-document.querySelectorAll('[data-ds]').forEach(function(e){e.onclick=function(){chuoi(e.dataset.ds.split(','));};});
+// Một máy phát duy nhất cho mọi câu: điện thoại chỉ cho phát tiếp khi dùng lại cùng phần tử.
+var am=new Audio(), hang=[];
+function danhDau(f){
+  document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});
+  var n=document.querySelector('.r [data-f="'+f+'"]');
+  if(n){var r=n.closest('.r');r.classList.add('dang');r.scrollIntoView({block:'center',behavior:'smooth'});}
+}
+function phatf(f){
+  am.src='a/'+f; danhDau(f);
+  var p=am.play(); if(p&&p.catch){p.catch(function(){tiep();});}
+}
+function tiep(){
+  if(!hang.length){document.querySelectorAll('.r.dang').forEach(function(x){x.classList.remove('dang');});return;}
+  phatf(hang.shift());
+}
+am.addEventListener('ended',tiep);
+am.addEventListener('error',tiep);
+document.querySelectorAll('[data-f]').forEach(function(e){
+  e.onclick=function(){hang=[];am.pause();phatf(e.dataset.f);};
+});
+document.querySelectorAll('[data-ds]').forEach(function(e){
+  e.onclick=function(){am.pause();hang=e.dataset.ds.split(',');tiep();};
+});
 </script></body></html>
